@@ -1,0 +1,69 @@
+@use "../assets/mixins" as mixins;
+
+.modal_container {
+  --title-font-weight: 600;
+  --title-color: var(--grey-70);
+
+  background: var(--white);
+  box-shadow: var(--shadow-02);
+  padding: var(--padding);
+  border-radius: var(--border-raidus);
+  gap: var(--gap);
+  flex-direction: column;
+
+  &.web {
+    --title-font-size: 18px;
+    --title-line-height: 22px;
+    --max-width: auto;
+    --padding: 32px 24px;
+    --border-raidus: 16px;
+    --gap: 20px;
+    --button-gap: 12px;
+  }
+
+  &.mobile {
+    --max-width: 80%;
+    @include mixins.set-vw(--title-font-size, 18px);
+    @include mixins.set-vw(--title-line-height, 22px);
+    @include mixins.set-pair-vw(--padding, 20px, 18px);
+    @include mixins.set-vw(--border-raidus, 16px);
+    @include mixins.set-vw(--gap, 20px);
+    @include mixins.set-vw(--button-gap, 8px);
+  }
+
+  &.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: var(--max-width);
+    &.open {
+      display: flex;
+    }
+  }
+
+  .header_wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .title {
+      font-size: var(--title-font-size);
+      font-weight: var(--title-font-weight);
+      line-height: var(--title-line-height);
+      color: var(--title-color);
+    }
+  }
+
+  .buttons_wrap {
+    display: flex;
+    gap: var(--button-gap);
+    justify-content: flex-end;
+    align-items: center;
+    &.has_custom_el {
+      justify-content: space-between;
+    }
+  }
+}

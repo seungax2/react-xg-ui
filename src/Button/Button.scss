@@ -1,0 +1,213 @@
+@use "../assets/mixins" as mixins;
+
+button.button_container {
+  outline: none;
+  background: var(--background);
+  color: var(--color);
+  cursor: pointer;
+  height: var(--height);
+  box-sizing: border-box;
+  padding: 0 var(--button-padding);
+  gap: var(--button-gap);
+
+  font-size: var(--font-size);
+  font-weight: var(--font-weight);
+  line-height: var(--line-height);
+  box-shadow: none;
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  &.lg {
+    &.web {
+      --height: 52px;
+      --font-weight: 600;
+      --font-size: 18px;
+      --line-height: 22px;
+      --border-radius: 10px;
+      --border-radius-round: 32px;
+      --user-gap: 10px;
+      --button-gap: 6px;
+      --button-padding: 10px;
+    }
+    &.mobile {
+      --font-weight: 600;
+      @include mixins.set-vw(--height, 52px);
+      @include mixins.set-vw(--font-size, 18px);
+      @include mixins.set-vw(--line-height, 22px);
+      @include mixins.set-vw(--border-radius, 10px);
+      @include mixins.set-vw(--border-radius-round, 32px);
+      @include mixins.set-vw(--user-gap, 10px);
+      @include mixins.set-vw(--button-gap, 6px);
+      @include mixins.set-vw(--button-padding, 10px);
+    }
+  }
+
+  &.md {
+    &.web {
+      --height: 40px;
+      --font-weight: 600;
+      --font-size: 14px;
+      --line-height: 17px;
+      --border-radius: 8px;
+      --border-radius-round: 30px;
+      --user-gap: 10px;
+      --button-gap: 6px;
+      --button-padding: 10px;
+    }
+    &.mobile {
+      --font-weight: 600;
+      @include mixins.set-vw(--height, 40px);
+      @include mixins.set-vw(--font-size, 14px);
+      @include mixins.set-vw(--line-height, 17px);
+      @include mixins.set-vw(--border-radius, 8px);
+      @include mixins.set-vw(--border-radius-round, 30px);
+      @include mixins.set-vw(--user-gap, 10px);
+      @include mixins.set-vw(--button-gap, 6px);
+      @include mixins.set-vw(--button-padding, 10px);
+    }
+  }
+
+  &.primary {
+    --background: var(--primary-100);
+    --color: var(--white);
+
+    --pressed-background: var(--primary-button-pressed);
+    --pressed-color: var(--white);
+
+    --disabled-backgound: var(--primary-25);
+    --disabled-color: var(--white);
+  }
+
+  &.secondary {
+    --background: var(--secondary-100);
+    --color: var(--white);
+
+    --pressed-background: var(--secondary-button-pressed);
+    --pressed-color: var(--white);
+
+    --disabled-backgound: var(--primary-25);
+    --disabled-color: var(--white);
+  }
+
+  &.line,
+  &.icon {
+    --disabled-backgound: var(--grey-08);
+    --disabled-color: var(--grey-30);
+  }
+
+  &.line,
+  &.icon {
+    --background: var(--white);
+    --color: var(--grey-100);
+
+    --pressed-background: var(--primary-06);
+    --pressed-color: var(--grey-100);
+
+    --border-color: var(--grey-20);
+  }
+
+  &.grey {
+    --background: var(--grey-08);
+    --color: var(--grey-80);
+
+    --pressed-background: var(--grey-08);
+    --pressed-color: var(--grey-80);
+
+    --disabled-backgound: var(--grey-08);
+    --disabled-color: var(--grey-80);
+  }
+
+  &.alert {
+    --background: var(--pale-red);
+    --color: var(--red);
+
+    --pressed-background: #ffe3e3;
+    --pressed-color: var(--red);
+
+    --disabled-backgound: var(--grey-10);
+    --disabled-color: var(--grey-90);
+  }
+
+  &.user {
+    --background: var(--light-grey);
+    --color: var(--grey-80);
+
+    --pressed-background: #f3f3f3;
+    --pressed-color: var(--grey-80);
+
+    --disabled-backgound: var(--grey-10);
+    --disabled-color: var(--grey-90);
+  }
+
+  &.tab {
+    --background: var(--white);
+    --color: var(--grey-40);
+
+    --pressed-background: var(--blue-grey);
+    --pressed-color: var(--grey-40);
+
+    --disabled-backgound: var(--primary-25);
+    --disabled-color: var(--white);
+
+    --selected-background: var(--primary-100);
+    --selected-color: var(--white);
+  }
+
+  &.no_padding {
+    padding: 0;
+  }
+
+  &:not(.line) {
+    border: none;
+  }
+  &.line {
+    border: 1px solid var(--border-color);
+  }
+
+  &.user {
+    gap: var(--user-gap);
+  }
+  &.tab {
+    &.selected {
+      background-color: var(--selected-background);
+      color: var(--selected-color);
+    }
+  }
+  &.icon {
+    border: 1px solid var(--border-color);
+    height: var(--height);
+    width: var(--height);
+    padding: 0;
+  }
+
+  &.square {
+    border-radius: none;
+  }
+  &.round {
+    border-radius: var(--border-radius-round);
+  }
+  &.default {
+    border-radius: var(--border-radius);
+  }
+
+  &:active {
+    background-color: var(--pressed-background);
+    color: var(--pressed-color);
+  }
+  &:disabled {
+    background-color: var(--disabled-backgound);
+    color: var(--disabled-color);
+    cursor: default;
+    svg path {
+      fill: var(--disabled-color);
+    }
+  }
+
+  &:not(.icon) {
+    svg path {
+      fill: var(--color);
+    }
+  }
+}

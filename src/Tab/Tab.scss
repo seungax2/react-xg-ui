@@ -1,0 +1,66 @@
+@use "../assets/mixins" as mixins;
+
+.tab_container {
+  border-radius: var(--border-radius);
+  display: inline-flex;
+  background: var(--background);
+
+  &.lg {
+    &.web {
+      --border-radius: 10px;
+      --tab-padding: 10px;
+      --tab-min-width: 65px;
+    }
+    &.mobile {
+      @include mixins.set-vw(--border-radius, 10px);
+      @include mixins.set-vw(--tab-padding, 10px);
+      @include mixins.set-vw(--tab-min-width, 65px);
+    }
+  }
+
+  &.md {
+    &.web {
+      --border-radius: 8px;
+      --tab-padding: 10px;
+      --tab-min-width: 65px;
+    }
+    &.mobile {
+      @include mixins.set-vw(--border-radius, 8px);
+      @include mixins.set-vw(--tab-padding, 10px);
+      @include mixins.set-vw(--tab-min-width, 65px);
+    }
+  }
+
+  &.default {
+    --background: var(--primary-06);
+    .tab {
+      --tab-background: var(--primary-06);
+    }
+  }
+  &.white {
+    --background: var(--white);
+    .tab {
+      --tab-background: var(--white);
+    }
+  }
+
+  &.is_fit {
+    .tab {
+      min-width: auto !important;
+    }
+  }
+
+  .tab {
+    padding: 0 var(--tab-padding);
+    min-width: var(--tab-min-width);
+    background: var(--tab-background);
+
+    &:disabled {
+      background-color: var(--tab-background);
+      color: var(--grey-10);
+    }
+    &.selected:disabled {
+      background-color: var(--primary-25);
+    }
+  }
+}

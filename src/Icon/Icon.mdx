@@ -1,0 +1,720 @@
+import {
+  Meta,
+  IconGallery,
+  IconItem,
+  Controls,
+  Canvas,
+  Story,
+} from "@storybook/blocks"
+import * as IconStories from "./Icon.stories"
+import Icon from "./Icon"
+
+<Meta of={IconStories} />
+
+# Icon
+
+## Preview
+
+### viewbox 24
+
+<IconGallery>
+  <IconItem name="asc24">
+    <Icon id="asc24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="desc24">
+    <Icon id="desc24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="desc24">
+    <Icon id="desc24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="filter24">
+    <Icon id="filter24" wviewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="caretDown24">
+    <Icon id="caretDown24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="caretUp24">
+    <Icon id="caretUp24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="arrowLeft24">
+    <Icon id="arrowLeft24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="arrowRight24">
+    <Icon id="arrowRight24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="event24">
+    <Icon id="event24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="calendar24">
+    <Icon id="calendar24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="closeCircle24">
+    <Icon id="closeCircle24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="close24">
+    <Icon id="close24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="arrowBack24">
+    <Icon id="arrowBack24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="barChart24">
+    <Icon id="barChart24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="home24">
+    <Icon id="home24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="menu24">
+    <Icon id="menu24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="moreHoriz24">
+    <Icon id="moreHoriz24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="wifi24">
+    <Icon id="wifi24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="wifiOff24">
+    <Icon id="wifiOff24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="phone24">
+    <Icon id="phone24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="dashboard24">
+    <Icon id="dashboard24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="language24">
+    <Icon id="language24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="temperature24">
+    <Icon id="temperature24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="umbrella24">
+    <Icon id="umbrella24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="attach24">
+    <Icon id="attach24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="peak24">
+    <Icon id="peak24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="timer24">
+    <Icon id="timer24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="zoomIn24">
+    <Icon id="zoomIn24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="zoomOut24">
+    <Icon id="zoomOut24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="crown24">
+    <Icon id="crown24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="moonStar24">
+    <Icon id="moonStar24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="arrowLeftRight24">
+    <Icon id="arrowLeftRight24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="bulb24">
+    <Icon id="bulb24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="bulbOff24">
+    <Icon id="bulbOff24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="star24">
+    <Icon id="star24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="starFill24">
+    <Icon id="starFill24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="questionCircle24">
+    <Icon id="questionCircle24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="cameraDevice24">
+    <Icon id="cameraDevice24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="videoOff24">
+    <Icon id="videoOff24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="playCircle24">
+    <Icon id="playCircle24" viewBox="0 0 24 24" />
+  </IconItem>
+</IconGallery>
+
+### viewbox 20 (default)
+
+<IconGallery>
+  <IconItem name="buildings">
+    <Icon id="buildings" />
+  </IconItem>
+  <IconItem name="report">
+    <Icon id="report" />
+  </IconItem>
+  <IconItem name="closeCircle">
+    <Icon id="closeCircle" />
+  </IconItem>
+  <IconItem name="desktop">
+    <Icon id="desktop" />
+  </IconItem>
+  <IconItem name="barChart">
+    <Icon id="barChart" />
+  </IconItem>
+  <IconItem name="warning">
+    <Icon id="warning" />
+  </IconItem>
+  <IconItem name="eventCheck">
+    <Icon id="eventCheck" />
+  </IconItem>
+  <IconItem name="speakerPhone">
+    <Icon id="speakerPhone" />
+  </IconItem>
+  <IconItem name="notification">
+    <Icon id="notification" />
+  </IconItem>
+  <IconItem name="logout">
+    <Icon id="logout" />
+  </IconItem>
+  <IconItem name="search">
+    <Icon id="search" />
+  </IconItem>
+  <IconItem name="excel">
+    <Icon id="excel" />
+  </IconItem>
+  <IconItem name="backup">
+    <Icon id="backup" />
+  </IconItem>
+  <IconItem name="personAdd">
+    <Icon id="personAdd" />
+  </IconItem>
+  <IconItem name="settings">
+    <Icon id="settings" />
+  </IconItem>
+  <IconItem name="delete">
+    <Icon id="delete" />
+  </IconItem>
+  <IconItem name="edit">
+    <Icon id="edit" />
+  </IconItem>
+  <IconItem name="replay">
+    <Icon id="replay" />
+  </IconItem>
+  <IconItem name="add">
+    <Icon id="add" />
+  </IconItem>
+  <IconItem name="history">
+    <Icon id="history" />
+  </IconItem>
+  <IconItem name="lock">
+    <Icon id="lock" />
+  </IconItem>
+  <IconItem name="person">
+    <Icon id="person" />
+  </IconItem>
+  <IconItem name="smallArrow">
+    <Icon id="smallArrow" />
+  </IconItem>
+  <IconItem name="minus">
+    <Icon id="minus" />
+  </IconItem>
+  <IconItem name="plus">
+    <Icon id="plus" />
+  </IconItem>
+  <IconItem name="viewOn">
+    <Icon id="viewOn" />
+  </IconItem>
+  <IconItem name="viewOff">
+    <Icon id="viewOff" />
+  </IconItem>
+  <IconItem name="doubleArrowLeft">
+    <Icon id="doubleArrowLeft" />
+  </IconItem>
+  <IconItem name="doubleArrowRight">
+    <Icon id="doubleArrowRight" />
+  </IconItem>
+  <IconItem name="arrowLeft">
+    <Icon id="arrowLeft" />
+  </IconItem>
+  <IconItem name="arrowRight">
+    <Icon id="arrowRight" />
+  </IconItem>
+  <IconItem name="checkOn">
+    <Icon id="checkOn" />
+  </IconItem>
+  <IconItem name="checkOff">
+    <Icon id="checkOff" />
+  </IconItem>
+  <IconItem name="cash">
+    <Icon id="cash" />
+  </IconItem>
+  <IconItem name="fullScreen">
+    <Icon id="fullScreen" />
+  </IconItem>
+  <IconItem name="closeFullScreen">
+    <Icon id="closeFullScreen" />
+  </IconItem>
+  <IconItem name="video">
+    <Icon id="video" />
+  </IconItem>
+  <IconItem name="location">
+    <Icon id="location" />
+  </IconItem>
+  <IconItem name="info">
+    <Icon id="info" />
+  </IconItem>
+  <IconItem name="control">
+    <Icon id="control" />
+  </IconItem>
+  <IconItem name="up">
+    <Icon id="up" />
+  </IconItem>
+  <IconItem name="down">
+    <Icon id="down" />
+  </IconItem>
+  <IconItem name="download">
+    <Icon id="download" />
+  </IconItem>
+  <IconItem name="payment">
+    <Icon id="payment" />
+  </IconItem>
+</IconGallery>
+
+### viewbox 32
+
+- fill 적용 안됨 (색상 고정)
+
+<IconGallery>
+  <IconItem name="cloudy32">
+    <Icon id="cloudy32" viewBox="0 0 32 32" />
+  </IconItem>
+  <IconItem name="windy32">
+    <Icon id="windy32" viewBox="0 0 32 32" />
+  </IconItem>
+  <IconItem name="thunderStorm32">
+    <Icon id="thunderStorm32" viewBox="0 0 32 32" />
+  </IconItem>
+  <IconItem name="sunny32">
+    <Icon id="sunny32" viewBox="0 0 32 32" />
+  </IconItem>
+  <IconItem name="snowy32">
+    <Icon id="snowy32" viewBox="0 0 32 32" />
+  </IconItem>
+  <IconItem name="rainy32">
+    <Icon id="rainy32" viewBox="0 0 32 32" />
+  </IconItem>
+</IconGallery>
+
+### viewbox 48
+
+<IconGallery>
+  <IconItem name="checkCircle48">
+    <Icon id="checkCircle48" viewBox="0 0 48 48" />
+  </IconItem>
+  <IconItem name="supportAgent48">
+    <Icon id="supportAgent48" viewBox="0 0 48 48" />
+  </IconItem>
+</IconGallery>
+
+### etc ..
+
+<IconGallery>
+  <IconItem name="solarPanel60">
+    <Icon id="solarPanel60" viewBox="0 0 60 60" />
+  </IconItem>
+  <IconItem name="notice6353">
+    <Icon id="notice6353" viewBox="0 0 63 53" />
+  </IconItem>
+</IconGallery>
+
+### charging station 24
+
+- viewbox `0 0 24 24`
+- fill 적용 안됨 (색상 고정)
+
+<IconGallery>
+  <IconItem name="power1">
+    <Icon id="power1" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="power2">
+    <Icon id="power2" viewBox="0 0 24 24" />
+  </IconItem>
+</IconGallery>
+
+### charging station 24
+
+- viewbox `0 0 24 24`
+- fill 적용 안됨 (색상 고정)
+
+<IconGallery>
+  <IconItem name="chargingStation1">
+    <Icon id="chargingStation1" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="chargingStation2">
+    <Icon id="chargingStation2" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="chargingStation3">
+    <Icon id="chargingStation3" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="chargingStation4">
+    <Icon id="chargingStation4" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="chargingStation5">
+    <Icon id="chargingStation5" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="chargingStation6">
+    <Icon id="chargingStation6" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="chargingStation7">
+    <Icon id="chargingStation7" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="chargingStation8">
+    <Icon id="chargingStation8" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="chargingStation9">
+    <Icon id="chargingStation9" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="chargingStation10">
+    <Icon id="chargingStation10" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="chargingStation11">
+    <Icon id="chargingStation11" viewBox="0 0 24 24" />
+  </IconItem>
+</IconGallery>
+
+### charger 24
+
+- viewbox `0 0 24 24`
+- fill 적용 안됨 (색상 고정)
+
+<IconGallery>
+  <IconItem name="charger1">
+    <Icon id="charger1" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger2">
+    <Icon id="charger2" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger3">
+    <Icon id="charger3" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger4">
+    <Icon id="charger4" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger5">
+    <Icon id="charger5" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger6">
+    <Icon id="charger6" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger7">
+    <Icon id="charger7" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger8">
+    <Icon id="charger8" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger9">
+    <Icon id="charger9" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger10">
+    <Icon id="charger10" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger11">
+    <Icon id="charger11" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger12">
+    <Icon id="charger12" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger13">
+    <Icon id="charger13" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger14">
+    <Icon id="charger14" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charger15">
+    <Icon id="charger15" viewBox="0 0 24 24" />
+  </IconItem>
+</IconGallery>
+
+### electric car 24
+
+- viewbox `0 0 24 24`
+- fill 적용 안됨 (색상 고정)
+
+<IconGallery>
+  <IconItem name="electricCar1">
+    <Icon id="electricCar1" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar2">
+    <Icon id="electricCar2" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar3">
+    <Icon id="electricCar3" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar4">
+    <Icon id="electricCar4" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar5">
+    <Icon id="electricCar5" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar6">
+    <Icon id="electricCar6" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar7">
+    <Icon id="electricCar7" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar8">
+    <Icon id="electricCar8" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar9">
+    <Icon id="electricCar9" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar10">
+    <Icon id="electricCar10" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar11">
+    <Icon id="electricCar11" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar12">
+    <Icon id="electricCar12" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar13">
+    <Icon id="electricCar13" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar14">
+    <Icon id="electricCar14" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar15">
+    <Icon id="electricCar15" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar16">
+    <Icon id="electricCar16" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar17">
+    <Icon id="electricCar17" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar18">
+    <Icon id="electricCar18" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar19">
+    <Icon id="electricCar19" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar20">
+    <Icon id="electricCar20" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar21">
+    <Icon id="electricCar21" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar22">
+    <Icon id="electricCar22" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar23">
+    <Icon id="electricCar23" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar24">
+    <Icon id="electricCar24" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar25">
+    <Icon id="electricCar25" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar26">
+    <Icon id="electricCar26" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar27">
+    <Icon id="electricCar27" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar28">
+    <Icon id="electricCar28" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar29">
+    <Icon id="electricCar29" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar30">
+    <Icon id="electricCar30" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar31">
+    <Icon id="electricCar31" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar32">
+    <Icon id="electricCar32" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar33">
+    <Icon id="electricCar33" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar34">
+    <Icon id="electricCar34" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar35">
+    <Icon id="electricCar35" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar36">
+    <Icon id="electricCar36" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar37">
+    <Icon id="electricCar37" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar38">
+    <Icon id="electricCar38" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar39">
+    <Icon id="electricCar39" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar40">
+    <Icon id="electricCar40" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar41">
+    <Icon id="electricCar41" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar42">
+    <Icon id="electricCar42" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar43">
+    <Icon id="electricCar43" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar44">
+    <Icon id="electricCar44" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricCar45">
+    <Icon id="electricCar45" viewBox="0 0 24 24" />
+  </IconItem>
+</IconGallery>
+
+### electric Transportation 24
+
+- viewbox `0 0 24 24`
+- fill 적용 안됨 (색상 고정)
+
+<IconGallery>
+  <IconItem name="electricBike1">
+    <Icon id="electricBike1" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricScooter1">
+    <Icon id="electricScooter1" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricBus1">
+    <Icon id="electricBus1" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricTruck1">
+    <Icon id="electricTruck1" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricTruck2">
+    <Icon id="electricTruck2" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="electricTruck3">
+    <Icon id="electricTruck3" viewBox="0 0 24 24" />
+  </IconItem>
+</IconGallery>
+
+### battery 24
+
+- viewbox `0 0 24 24`
+- fill 적용 안됨 (색상 고정)
+
+<IconGallery>
+  <IconItem name="battery1">
+    <Icon id="battery1" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="battery2">
+    <Icon id="battery2" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="battery3">
+    <Icon id="battery3" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="battery4">
+    <Icon id="battery4" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="battery5">
+    <Icon id="battery5" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="battery6">
+    <Icon id="battery6" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="battery7">
+    <Icon id="battery7" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="battery8">
+    <Icon id="battery8" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="battery9">
+    <Icon id="battery9" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="battery10">
+    <Icon id="battery10" viewBox="0 0 24 24" />
+  </IconItem>
+</IconGallery>
+
+### charger type 24
+
+- viewbox `0 0 24 24`
+- fill 적용 안됨 (색상 고정)
+
+<IconGallery>
+  <IconItem name="chargerType1">
+    <Icon id="chargerType1" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="chargerType2">
+    <Icon id="chargerType2" viewBox="0 0 24 24" />
+  </IconItem>
+</IconGallery>
+
+### wireless charging 24
+
+- viewbox `0 0 24 24`
+- fill 적용 안됨 (색상 고정)
+
+<IconGallery>
+  <IconItem name="wirelessCharging1">
+    <Icon id="wirelessCharging1" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="wirelessCharging2">
+    <Icon id="wirelessCharging2" viewBox="0 0 24 24" />
+  </IconItem>
+</IconGallery>
+
+### charging etc .. 24
+
+- viewbox `0 0 24 24`
+- fill 적용 안됨 (색상 고정)
+
+<IconGallery>
+  <IconItem name="solarCharging">
+    <Icon id="solarCharging" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="tool">
+    <Icon id="tool" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="idea">
+    <Icon id="idea" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="switch">
+    <Icon id="switch" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="charge">
+    <Icon id="charge" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="usbCharging">
+    <Icon id="usbCharging" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="solarPanel">
+    <Icon id="solarPanel" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="printer">
+    <Icon id="printer" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="smartWatch">
+    <Icon id="smartWatch" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="hess">
+    <Icon id="hess" viewBox="0 0 24 24" />
+  </IconItem>
+  <IconItem name="pcs">
+    <Icon id="pcs" viewBox="0 0 24 24" />
+  </IconItem>
+</IconGallery>
+
+## Props
+
+<Canvas
+  of={IconStories.Default}
+  source={{
+    code: `<Icon id='asc24' width={24} height={24} viewBox={'0 0 24 24'}>`,
+  }}
+/>
+
+<Controls />

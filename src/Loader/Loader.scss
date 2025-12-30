@@ -1,0 +1,120 @@
+@use "../assets/mixins" as mixins;
+
+.loader_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--loader-width);
+  height: var(--loader-height);
+
+  &.xg {
+    --active-background: var(--secondary-100);
+    --base-background: var(--primary-25);
+  }
+  &.smes {
+    --active-background: var(--primary-100);
+    --base-background: var(--primary-25);
+  }
+  &.bems {
+    --active-background: var(--primary-100);
+    --base-background: var(--secondary-100);
+  }
+
+  &.sm {
+    &.web {
+      --loader-width: 24px;
+      --loader-height: 8px;
+      --loader-circle-size: 8px;
+      --loader-circle-translate-x: 64px;
+      --loader-circle-animate-translate-x: 16px;
+    }
+    &.mobile {
+      @include mixins.set-vw(--loader-width, 24px);
+      @include mixins.set-vw(--loader-height, 8px);
+      @include mixins.set-vw(--loader-circle-size, 8px);
+      @include mixins.set-vw(--loader-circle-translate-x, 64px);
+      @include mixins.set-vw(--loader-circle-animate-translate-x, 16px);
+    }
+  }
+  &.md {
+    &.web {
+      --loader-width: 48px;
+      --loader-height: 16px;
+      --loader-circle-size: 16px;
+      --loader-circle-translate-x: 128px;
+      --loader-circle-animate-translate-x: 32px;
+    }
+    &.mobile {
+      @include mixins.set-vw(--loader-width, 48px);
+      @include mixins.set-vw(--loader-height, 16px);
+      @include mixins.set-vw(--loader-circle-size, 16px);
+      @include mixins.set-vw(--loader-circle-translate-x, 128px);
+      @include mixins.set-vw(--loader-circle-animate-translate-x, 32px);
+    }
+  }
+  &.lg {
+    &.web {
+      --loader-width: 72px;
+      --loader-height: 24px;
+      --loader-circle-size: 24px;
+      --loader-circle-translate-x: 192px;
+      --loader-circle-animate-translate-x: 48px;
+    }
+    &.mobile {
+      @include mixins.set-vw(--loader-width, 72px);
+      @include mixins.set-vw(--loader-height, 24px);
+      @include mixins.set-vw(--loader-circle-size, 24px);
+      @include mixins.set-vw(--loader-circle-translate-x, 192px);
+      @include mixins.set-vw(--loader-circle-animate-translate-x, 48px);
+    }
+  }
+
+  .loader {
+    position: relative;
+    width: var(--loader-width);
+    height: var(--loader-height);
+  }
+  .loader:before,
+  .loader:after {
+    content: "";
+    position: absolute;
+    width: var(--loader-circle-size);
+    height: var(--loader-circle-size);
+    border-radius: 50%;
+    background: var(--base-background);
+    left: 0;
+    top: 0;
+    animation: ballMoveX 1.25s ease-in-out infinite;
+  }
+  .loader:after {
+    box-shadow: none;
+    transform: translateX(var(--loader-circle-translate-x));
+    z-index: 2;
+    animation: none;
+    animation: trfLoader 1.25s ease-in-out infinite;
+    background-color: var(--active-background);
+  }
+
+  @keyframes trfLoader {
+    0% {
+      transform: translateX(var(--loader-circle-animate-translate-x));
+    }
+    50% {
+      transform: translateX(0px);
+    }
+    100% {
+      transform: translateX(var(--loader-circle-animate-translate-x));
+    }
+  }
+  @keyframes ballMoveX {
+    0% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(var(--loader-circle-animate-translate-x));
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+}

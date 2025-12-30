@@ -1,0 +1,21 @@
+import React, { CSSProperties, ReactElement } from "react";
+import "./Checkbox.scss";
+type CheckboxProps = {
+    id: string;
+    viewType?: "web" | "mobile";
+    theme?: "xg" | "smes" | "bems";
+    style?: CSSProperties;
+    size?: "lg" | "md" | "sm";
+    onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    className?: string;
+    disabled?: boolean | undefined;
+    children?: ReactElement | string | number;
+    fillCheckOn?: string;
+    fillCheckOff?: string;
+    checked?: boolean | undefined;
+    defaultChecked?: boolean | undefined;
+    reverse?: boolean | undefined;
+    onClick?: (e: any) => void;
+};
+export default function Checkbox({ id, viewType, theme, onChange, style, size, className, disabled, children, fillCheckOn, fillCheckOff, checked, defaultChecked, reverse, onClick, }: CheckboxProps): React.JSX.Element;
+export {};

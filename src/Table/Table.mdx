@@ -1,0 +1,682 @@
+import { Meta, Controls, Canvas, Story } from "@storybook/blocks"
+import * as TableStories from "./Table.stories"
+import Table from "./Table"
+
+<Meta of={TableStories} />
+
+# Table
+
+<Controls />
+
+#### `headers` common Props
+
+| Name                | Type                                          | Description |
+| ------------------- | --------------------------------------------- | ----------- |
+| `key`\*             | `any`                                         |             |
+| `title`\*           | `string`                                      |             |
+| `align`             | `center` `left` `right` `justify` `undefined` |             |
+| `isDisabled`        | `boolean`                                     |             |
+| `width`             | `number`                                      |             |
+| `searchKey`         | `string`                                      |             |
+| `children`          | `object[]`                                    |             |
+| `filterPlaceholder` | `string` `undefined`                          |             |
+| `filterConvertFn`   | `(value) => void`                             |             |
+| `isFixed`           | `boolean`                                     |             |
+
+## Default
+
+<Story of={TableStories.Default} />
+```js live react
+<Table
+  maxRow={5}
+  primaryKey={"id"}
+  headers={[
+    { key: "id", title: "ID", isDisabled: true },
+    { key: "name", title: "이름", filterType: "none" },
+    {
+      key: "phoneNum",
+      title: "휴대폰번호",
+      filterType: "none",
+      align: "right",
+    },
+    { key: "roleNm", title: "권한", filterType: "none" },
+  ]}
+  data={[
+    { id: "0", name: "user_0", phoneNum: "010-0", roleNm: "관리자" },
+    { id: "1", name: "user_1", phoneNum: "010-1", roleNm: "유저" },
+    { id: "2", name: "user_2", phoneNum: "010-2", roleNm: "유저" },
+    { id: "3", name: "user_3", phoneNum: "010-3", roleNm: "관리자" },
+    { id: "4", name: "user_4", phoneNum: "010-4", roleNm: "유저" },
+  ]}
+/>
+```
+
+## Custom Row Style : 공통스타일 (Array)
+
+<Story of={TableStories.CustomRowStyleArray} />
+```js live react
+<Table
+  maxRow={5}
+  primaryKey={"id"}
+  headers={[
+    { key: "id", title: "ID", isDisabled: true },
+    { key: "name", title: "이름", filterType: "none" },
+    {
+      key: "phoneNum",
+      title: "휴대폰번호",
+      filterType: "none",
+      align: "right",
+    },
+    { key: "roleNm", title: "권한", filterType: "none" },
+  ]}
+  data={[
+    { id: "0", name: "user_0", phoneNum: "010-0", roleNm: "관리자" },
+    { id: "1", name: "user_1", phoneNum: "010-1", roleNm: "유저" },
+    { id: "2", name: "user_2", phoneNum: "010-2", roleNm: "유저" },
+    { id: "3", name: "user_3", phoneNum: "010-3", roleNm: "관리자" },
+    { id: "4", name: "user_4", phoneNum: "010-4", roleNm: "유저" },
+  ]}
+  customRowIdList={["1", "3"]}
+  customRowStyle={{ borderBottom: "1px solid red" }}
+/>
+```
+
+## Custom Row Style : 개별 스타일 지정 (Object)
+
+<Story of={TableStories.CustomRowStyleObject} />
+```js live react
+<Table
+  maxRow={5}
+  primaryKey={"id"}
+  headers={[
+    { key: "id", title: "ID", isDisabled: true },
+    { key: "name", title: "이름", filterType: "none" },
+    {
+      key: "phoneNum",
+      title: "휴대폰번호",
+      filterType: "none",
+      align: "right",
+    },
+    { key: "roleNm", title: "권한", filterType: "none" },
+  ]}
+  data={[
+    { id: "0", name: "user_0", phoneNum: "010-0", roleNm: "관리자" },
+    { id: "1", name: "user_1", phoneNum: "010-1", roleNm: "유저" },
+    { id: "2", name: "user_2", phoneNum: "010-2", roleNm: "유저" },
+    { id: "3", name: "user_3", phoneNum: "010-3", roleNm: "관리자" },
+    { id: "4", name: "user_4", phoneNum: "010-4", roleNm: "유저" },
+  ]}
+  customRowIdList={{ "1": "red", "2": "pink", "3": "blue" }}
+  customRowStyle={{
+    red: { background: "red" },
+    pink: { background: "pink" },
+    blue: { background: "blue", "--td-color": "#ffffff" },
+  }}
+/>
+```
+
+## Custom Data
+
+<Story of={TableStories.CustomData} />
+```js live react
+<Table
+  maxRow={3}
+  primaryKey={"id"}
+  headers={[
+    { key: "id", title: "ID", isDisabled: true },
+    { key: "name", title: "이름", filterType: "none" },
+    {
+      key: "phoneNum",
+      title: "휴대폰번호",
+      filterType: "none",
+      align: "right",
+    },
+    { key: "roleNm", title: "권한", filterType: "none" },
+  ]}
+  data={[
+    {
+      id: "0",
+      name: "user_0",
+      phoneNum: {
+        value: "010-0",
+        color: "red",
+      },
+      roleNm: { value: <span>{"관리자"}</span> },
+    },
+    {
+      id: "1",
+      name: "user_1",
+      phoneNum: {
+        value: "010-0",
+        color: "red",
+      },
+      roleNm: { value: <span>{"유저"}</span> },
+    },
+    {
+      id: "2",
+      name: "user_2",
+      phoneNum: {
+        value: "010-0",
+        color: "red",
+      },
+      roleNm: { value: <span>{"유저"}</span> },
+    },
+  ]}
+/>
+```
+
+## Checked Rows
+
+<Story of={TableStories.CheckedRows} />
+```js live react
+
+const [checkedIdList, setCheckedIdList] = React.useState(["1", "3"])
+
+<Table
+  maxRow={3}
+  primaryKey={"id"}
+  headers={[
+    { key: "checkbox", title: "", filterType: "none", width: 65 },
+    { key: "id", title: "ID", isDisabled: true },
+    { key: "name", title: "이름", filterType: "none" },
+    {
+      key: "phoneNum",
+      title: "휴대폰번호",
+      filterType: "none",
+      align: "right",
+    },
+    { key: "roleNm", title: "권한", filterType: "none" },
+  ]}
+  data={[
+    { id: "0", name: "user_0", phoneNum: "010-0", roleNm: "관리자" },
+    { id: "1", name: "user_1", phoneNum: "010-1", roleNm: "유저" },
+    { id: "2", name: "user_2", phoneNum: "010-2", roleNm: "유저" },
+    { id: "3", name: "user_3", phoneNum: "010-3", roleNm: "관리자" },
+    { id: "4", name: "user_4", phoneNum: "010-4", roleNm: "유저" },
+  ]}
+  checkedIdList={checkedIdList}
+  clickRow={(rowId) =>
+    setCheckedIdList((state) => {
+      if (indexOf(state, rowId) > -1) {
+        return filter([...state], (id) => id !== rowId)
+      } else {
+        return [...state].concat(rowId)
+      }
+    })
+  }
+/>
+```
+
+## Search Table
+
+- **hasSearch** `true`
+
+#### 검색 headers
+
+| Name                | Type                                                 | Description                                                                                                                                  |
+| ------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `filterType`        | `none` `undefined` `date` `duration` `sort` `select` |                                                                                                                                              |
+| `filterOptions`     | `ItemProps []`                                       | filterType `select` 일때 필수값                                                                                                              |
+| `searchKey`         | `string`                                             | filterType `select` 와 같이 화면에 표시되는 값과 검색할값이 다른 경우 사용 <br/>ex. 표시되는값의 변수 : `roleNm` / 검색되는값의 변수: `role` |
+| `filterPlaceholder` | `string`                                             | 필터 검색 placeholder                                                                                                                        |
+| `filterConvertFn`   | `(value: string \| undefined) => void`               | 필터 검색 값 제어함수                                                                                                                        |
+| `dateFormat`        | `time` `day` `month`                                 | filterType `date` `duration` 일때 datepicker 타입                                                                                            |
+
+#### ItemProps
+
+| Name            | Type     | Description |
+| --------------- | -------- | ----------- |
+| `name`          | `string` |             |
+| `value`         | `any`    |             |
+| `[key: string]` | `any`    |             |
+
+<Story of={TableStories.SearchTable} />
+
+#### headers
+
+```js live react
+const headers = [
+  { key: "id", title: "ID", isDisabled: true },
+  { key: "index", title: "index", filterType: "sort" },
+  { key: "name", title: "이름", filterType: "none" },
+  {
+    key: "roleNm",
+    title: "유형",
+    filterType: "select",
+    filterOptions: [
+      { name: "유저", value: 0 },
+      { name: "관리자", value: 1 },
+    ],
+    searchKey: "role",
+  },
+  {
+    key: "phoneNum",
+    title: "휴대폰번호",
+    filterPlaceholder: `- 없이 검색어 입력`,
+    filterConvertFn: (value: any) =>
+      value.replace(/[^\d]/g, "").replace(/\-/g, ""),
+  },
+  {
+    key: "renderDate",
+    title: "가입일",
+    filterType: "date",
+    searchKey: "date",
+    dateFormat: "day",
+  },
+]
+```
+
+#### data
+
+```js live react
+const data = map(range(10, 0, -1), (id) => {
+  const role = random(1)
+  const date = new Date()
+  return {
+    id: String(id),
+    name: `user_${id}`,
+    roleNm: ["유저", "관리자"][role],
+    role: String(role),
+    phoneNum: {
+      value: `010${id}`,
+      color: "red",
+    },
+    renderDate: `${date.getFullYear()}.${
+      date.getMonth() + 1
+    }.${date.getDate()} ${date.getHours()}:${date.getMinutes()}`,
+    date,
+    index: id,
+  }
+})
+```
+
+#### code
+
+```js live react
+<Table
+  maxRow={10}
+  primaryKey={"id"}
+  hasSearch={true}
+  headers={headers}
+  data={data}
+  isShowNodata={true}
+/>
+```
+
+## Group Header Table
+
+- **hasGroupHeader** `number`
+  - 아래 예시에서 그룹핑되는 컬럼(key `group`) 내 children 이 2개로 3개의 로우가 그룹핑됩니다.
+  - [상세정보 > 휴대폰번호 > 통신사, 번호] = **hasGroupHeader** `3`
+- 헤더만 그룹핑하는것임으로 검색도 동일하게 가능합니다.
+
+<Story of={TableStories.GroupHeaderTable} />
+
+#### headers
+
+```js live react
+const headers = [
+  { key: "id", title: "ID", isDisabled: true },
+  { key: "index", title: "index", filterType: "sort", width: 100 },
+  { key: "name", title: "이름" },
+  {
+    key: "group",
+    title: "상세정보",
+    children: [
+      { key: "roleNm", title: "유형" },
+      {
+        title: "휴대폰번호",
+        key: "phoneGroup",
+        children: [
+          { key: "agency", title: "통신사" },
+          { key: "phoneNum", title: "번호" },
+        ],
+      },
+    ],
+  },
+  { key: "renderDate", title: "가입일", filterType: "none" },
+]
+```
+
+#### data
+
+```js live react
+const data = map(range(10, 0, -1), (id) => {
+  const role = random(1)
+  const date = new Date()
+  return {
+    id: String(id),
+    name: `user_${id}`,
+    roleNm: ["유저", "관리자"][role],
+    role: String(role),
+    phoneNum: {
+      value: `010${id}`,
+      color: "red",
+    },
+    renderDate: `${date.getFullYear()}.${
+      date.getMonth() + 1
+    }.${date.getDate()} ${date.getHours()}:${date.getMinutes()}`,
+    date,
+    index: id,
+    agency: ["LG", "SKT"][role],
+  }
+})
+```
+
+#### code
+
+```js live react
+<Table
+  maxRow={10}
+  primaryKey={"id"}
+  hasSearch={true}
+  isShowNodata={true}
+  hasGroupHeader={3}
+  headers={headers}
+  data={data}
+/>
+```
+
+## Fix Column
+
+- **isScrollX** `true`
+  - **hasGroupHeader** 과 함께 사용 불가합니다.
+  - 컬럼의 width 값이 없을 경우 기본 넓이값(**scrollXColumnMinWidth**) 으로 적용됩니다.
+  - **scrollXColumnMinWidth** `120`
+    - 가로 스크롤 테이블인 경우 테이블 내부 요소값에 따라 테이블 넓이가 달라지게 되어 컬럼 넓이의 기본값을 직접 세팅해 주어야합니다.
+      기본값은 `120` 이며, 변경 가능합니다.
+- 고정할 컬럼 헤더 데이터에 **ixFixed** `true`
+  - isFixed `true` 인 컬럼이 맨앞으로 정렬됩니다.
+
+<Story of={TableStories.FixedColumnTable} />
+
+#### headers
+
+```js live react
+const headers = [
+  { key: "id", title: "ID", isDisabled: true },
+  {
+    key: "roleNm",
+    title: "유형",
+    filterType: "select",
+    filterOptions: [
+      { name: "유저", value: 0 },
+      { name: "관리자", value: 1 },
+    ],
+    searchKey: "role",
+  },
+  {
+    key: "name",
+    title: "이름",
+    filterType: "none",
+    isFixed: true,
+  },
+  {
+    key: "phoneNum",
+    title: "휴대폰번호",
+    filterPlaceholder: `- 없이 검색어 입력`,
+    filterConvertFn: (value: any) =>
+      value.replace(/[^\d]/g, "").replace(/\-/g, ""),
+  },
+  { key: "agency", title: "통신사", filterType: "none" },
+  {
+    key: "renderDate",
+    title: "가입일",
+    filterType: "none",
+    width: 200,
+  },
+]
+```
+
+#### data
+
+```js live react
+const data = map(range(50, 0, -1), (id) => {
+  const role = random(1)
+  const date = new Date()
+  return {
+    id: String(id),
+    name: `user_${id}`,
+    roleNm: ["유저", "관리자"][role],
+    role: String(role),
+    phoneNum: {
+      value: `010${id}0101011011`,
+      color: "red",
+    },
+    renderDate: `${date.getFullYear()}.${
+      date.getMonth() + 1
+    }.${date.getDate()} ${date.getHours()}:${date.getMinutes()}`,
+    date,
+    index: id,
+    agency: ["LG", "SKT"][role],
+  }
+})
+```
+
+#### code
+
+```js live react
+<Table
+  maxRow={10}
+  primaryKey={"id"}
+  hasSearch={true}
+  isShowNodata={true}
+  hasGroupHeader={3}
+  headers={headers}
+  data={data}
+  isScrollX={true}
+  style={{ width: "600px" }}
+/>
+```
+
+## Paging Table
+
+<br />
+
+### Button paging
+
+- **hasPagination** `true`
+
+<Story of={TableStories.PagingTableButton} />
+
+### Scroll Paging
+
+- **hasPagination** `false`
+
+<Story of={TableStories.PagingTableScroll} />
+
+#### headers
+
+```js live react
+const headers = [
+  { key: "id", title: "ID", isDisabled: true },
+  { key: "name", title: "이름", filterType: "none" },
+  {
+    key: "roleNm",
+    title: "유형",
+    filterType: "select",
+    filterOptions: [
+      { name: "유저", value: 0 },
+      { name: "관리자", value: 1 },
+    ],
+    searchKey: "role",
+  },
+  {
+    key: "phoneNum",
+    title: "휴대폰번호",
+    filterPlaceholder: `- 없이 검색어 입력`,
+    filterConvertFn: (value: any) =>
+      value.replace(/[^\d]/g, "").replace(/\-/g, ""),
+  },
+]
+```
+
+#### data
+
+```js live react
+const data = map(range(50, 0, -1), (id) => {
+  const role = random(1)
+  return {
+    id: String(id),
+    name: `user_${id}`,
+    roleNm: ["유저", "관리자"][role],
+    role: String(role),
+    phoneNum: {
+      value: `010${id}`,
+      color: "red",
+    },
+  }
+})
+```
+
+#### code
+
+```js live react
+<Table
+  maxRow={10}
+  primaryKey={"id"}
+  hasSearch={true}
+  isShowNodata={true}
+  hasGroupHeader={3}
+  headers={headers}
+  data={data}
+  hasPagination={true} // false | true
+/>
+```
+
+## Serverside Paging Table
+
+- **isServerSide** `true`
+- 아래코드는 서버사이드 페이징의 이해를 돕기위한 테스트 코드로 실재로는 API에서 데이터를 받아야합니다.
+- 검색데이터는 filterData 변수로 넘어가며 아래 테이블에서 폼을 확인할 수 있습니다.
+
+#### serverSideFn props
+
+| Name         | Type                        | Description                            |
+| ------------ | --------------------------- | -------------------------------------- |
+| `filterData` | `FilterDataProps` \| `null` |                                        |
+| `limit`      | `number`                    |                                        |
+| `page`       | `number`                    |                                        |
+| `add`?       | `number`                    | 스크롤페이징 일때만 데이터가 있습니다. |
+
+#### FilterDataProps
+
+| Name             | Type                              | Description |
+| ---------------- | --------------------------------- | ----------- |
+| `sortData`       | `SortDataProps` \| `null`         |             |
+| `searchTextData` | `SearchTextDataProps[]` \| `null` |             |
+| `dateData`       | `DateDataProps` \| `null`         |             |
+
+#### SortDataProps
+
+| Name    | Type                      | Description |
+| ------- | ------------------------- | ----------- |
+| `key`   | `string`                  |             |
+| `value` | `asc` \| `desc` \| `null` |             |
+
+#### SearchTextDataProps
+
+| Name    | Type                 | Description |
+| ------- | -------------------- | ----------- |
+| `key`   | `string`             |             |
+| `value` | `string` \| `number` |             |
+
+#### DateDataProps
+
+| Name    | Type             | Description |
+| ------- | ---------------- | ----------- |
+| `key`   | `string`         |             |
+| `value` | `DateValueProps` |             |
+
+#### DateValueProps
+
+| Name    | Type                  | Description |
+| ------- | --------------------- | ----------- |
+| `start` | `Date` \| `undefined` |             |
+| `end`   | `Date` \| `undefined` |             |
+
+### Button serverside paging
+
+- **hasPagination** `true`
+
+<Story of={TableStories.ServerSidePagingTableButton} />
+
+### Scroll serverside paging
+
+- **hasPagination** `false`
+
+<Story of={TableStories.ServerSidePagingTableScroll} />
+
+#### headers
+
+```js live react
+const headers = [
+  { key: "id", title: "ID", isDisabled: true },
+  { key: "name", title: "이름", filterType: "none" },
+  {
+    key: "roleNm",
+    title: "유형",
+    filterType: "select",
+    filterOptions: [
+      { name: "유저", value: 0 },
+      { name: "관리자", value: 1 },
+    ],
+    searchKey: "role",
+  },
+  {
+    key: "phoneNum",
+    title: "휴대폰번호",
+    filterPlaceholder: `- 없이 검색어 입력`,
+    filterConvertFn: (value: any) =>
+      value.replace(/[^\d]/g, "").replace(/\-/g, ""),
+  },
+]
+```
+
+#### serverSideFn
+
+```js live react
+const userData = map(range(100, 0, -1), (id) => {
+  const role = random(1)
+  const date = new Date()
+  return {
+    id: String(id),
+    name: `user_${id}`,
+    roleNm: ["유저", "관리자"][role],
+    role: String(role),
+    phoneNum: {
+      value: `010${id}`,
+      color: "red",
+    },
+  }
+})
+
+const getTableData = ({ page, limit, filterData, add = 0 }) => {
+  const startIndex = (page - 1) * limit
+  const endIndex = startIndex + (limit + add)
+
+  return new Promise(function (resolve, reject) {
+    const data = slice(userData, startIndex, endIndex)
+    resolve({
+      total: userData.length,
+      userList: data,
+    })
+  })
+}
+```
+
+#### code
+
+```js live react
+<Table
+  primaryKey={"id"}
+  hasSearch={true}
+  isShowNodata={true}
+  headers={headers}
+  hasPagination={true} // false | true
+  // server side
+  isServerSide={true}
+  serverSideFn={getTableData}
+  dataKey={"userList"}
+/>
+```

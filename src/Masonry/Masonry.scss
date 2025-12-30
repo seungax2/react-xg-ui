@@ -1,0 +1,21 @@
+.masonry_container {
+  display: grid;
+  position: relative;
+  &.is_rendering {
+    .masonry_item {
+      opacity: 0;
+    }
+  }
+  .masonry_item {
+    box-sizing: border-box;
+    height: fit-content;
+  }
+  .loading_wrap {
+    position: absolute;
+    width: inherit;
+    height: inherit;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}

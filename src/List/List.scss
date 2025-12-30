@@ -1,0 +1,125 @@
+@use "../assets/mixins" as mixins;
+
+.list_container {
+  overflow: auto;
+
+  --page-btn-font-weight: 500;
+  --page-wrap-background: var(--white);
+  --page-btn-background: var(--white);
+  --page-btn-color: var(--grey-50);
+  --page-btn-hover-background: var(--blue-grey);
+  --page-btn-active-background: var(--primary-100);
+  --page-btn-active-color: var(--white);
+
+  &.web {
+    --page-container-align: flex-end;
+    --page-btn-wrap-width: 48px;
+    --page-btn-wrap-height: 48px;
+    --page-btn-width: 30px;
+    --page-btn-height: 30px;
+    --page-btn-font-size: 14px;
+    --page-btn-line-height: 17px;
+    --page-wrap-margin-vertical: 20px;
+  }
+
+  &.mobile {
+    --page-container-align: center;
+    @include mixins.set-vw(--page-btn-wrap-width, 42px);
+    @include mixins.set-vw(--page-btn-wrap-height, 42px);
+    @include mixins.set-vw(--page-btn-width, 30px);
+    @include mixins.set-vw(--page-btn-height, 30px);
+    @include mixins.set-vw(--page-btn-font-size, 14px);
+    @include mixins.set-vw(--page-btn-line-height, 17px);
+    @include mixins.set-vw(--page-wrap-margin-vertical, 20px);
+  }
+
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--grey-30);
+    border-radius: 4px;
+  }
+  &.has_pagination {
+    .no_data {
+      min-height: 100px;
+      border-radius: 24px;
+    }
+  }
+
+  .no_data {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    height: 100%;
+    span {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 17px;
+      color: var(--grey-50);
+    }
+  }
+  .page_container {
+    display: flex;
+    justify-content: var(--page-container-align);
+    align-items: center;
+    &.is_top {
+      .page_wrap {
+        margin-top: 0;
+        margin-bottom: var(--page-wrap-margin-vertical);
+      }
+    }
+    .page_wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--page-wrap-background);
+      border-radius: 8px;
+      margin-top: var(--page-wrap-margin-vertical);
+    }
+
+    .arrow_btn {
+      width: var(--page-btn-wrap-width);
+      height: var(--page-btn-wrap-height);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+    .page_btn_wrap {
+      width: var(--page-btn-wrap-width);
+      height: var(--page-btn-wrap-height);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      .page_btn {
+        width: var(--page-btn-width);
+        height: var(--page-btn-height);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        background: var(--page-btn-background);
+        border-radius: 6px;
+        font-size: var(--page-btn-font-size);
+        font-weight: var(--page-btn-font-weight);
+        line-height: var(--page-btn-line-height);
+        color: var(--page-btn-color);
+        &:hover {
+          background: var(--page-btn-hover-background);
+        }
+        &.active {
+          background: var(--page-btn-active-background);
+          color: var(--page-btn-active-color);
+        }
+      }
+    }
+  }
+}

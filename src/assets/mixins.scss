@@ -1,0 +1,55 @@
+@use "sass:math";
+
+$vw-viewport: 360;
+
+@mixin scree--mobile {
+  @media screen and (max-width: 600px) {
+    @content;
+  }
+}
+
+// 화면 크기에 따라 크기를 알맞게 설정해주는 함수
+@mixin set-vw($property, $px) {
+  & {
+    #{$property}: $px;
+  }
+  @include scree--mobile {
+    #{$property}: get-vw($px);
+  }
+}
+
+// margin이나 padding 같이 상하, 좌우 세트로 길이를 지정할 수 있는 속성
+@mixin set-pair-vw($property, $vertical, $horizontal) {
+  & {
+    #{$property}: $vertical $horizontal;
+  }
+  @include scree--mobile {
+    #{$property}: get-vw($vertical) get-vw($horizontal);
+  }
+}
+
+// margin, padding 에서 각각의 값을 지정할 수 있는 속성
+@mixin set-multiple-vw($property, $top, $right, $bottom, $left) {
+  & {
+    #{$property}: $top $right $bottom $left;
+  }
+  @include scree--mobile {
+    #{$property}: get-vw($top) get-vw($right) get-vw($bottom) get-vw($left);
+  }
+}
+
+@function pow($value, $pow: 1) {
+  @return if($pow == 0, 1, $value * pow($value, $pow - 1));
+}
+
+// 소수점 반올림
+@function rounded($value, $precision: 1) {
+  $pow10: pow(10, $precision);
+  @return calc(math.round($value * $pow10) / $pow10);
+}
+
+// pixel을 vw로 변환해주는 함수
+@function get-vw($px) {
+  $vw-context: $vw-viewport * 0.01 * 1px;
+  @return rounded(calc($px / $vw-context) * 1vw, 6);
+}

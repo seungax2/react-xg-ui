@@ -1,0 +1,89 @@
+@use "../assets/mixins" as mixins;
+
+.range_container {
+  --line-background: var(--primary-25);
+
+  --thumb-background: var(--white);
+  --thumb-border-color: var(--primary-100);
+
+  --thumb-active-background: var(--primary-button-pressed);
+  --thumb-active-border-color: var(--primary-button-pressed);
+
+  --thumb-disalbed-background: var(--primary-100);
+  --thumb-disalbed-border-color: var(--primary-100);
+
+  padding-top: calc(var(--line-height) / 2);
+
+  &.web {
+    --label-font-size: 14px;
+    --label-margin-top: 8px;
+    --line-height: 10px;
+    --thumb-size: 20px;
+    --thumb-disalbed-size: 15px;
+    --line-border-radius: 8px;
+  }
+
+  &.mobile {
+    @include mixins.set-vw(--label-font-size, 14px);
+    @include mixins.set-vw(--label-margin-top, 8px);
+    @include mixins.set-vw(--line-height, 10px);
+    @include mixins.set-vw(--thumb-size, 20px);
+    @include mixins.set-vw(--thumb-disalbed-size, 15px);
+    @include mixins.set-vw(--line-border-radius, 8px);
+  }
+
+  .sliders_control {
+    height: var(--line-height);
+    position: relative;
+
+    input.from {
+      height: 0 !important;
+      z-index: 1;
+      top: calc(var(--line-height) / 2);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: var(--line-height);
+      border-radius: var(--line-border-radius);
+      position: absolute;
+      background-color: var(--line-background);
+      pointer-events: none;
+      width: 100%;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      pointer-events: all;
+      width: var(--thumb-size);
+      height: var(--thumb-size);
+      background-color: var(--thumb-background);
+      border: calc(var(--line-border-radius) / 2) solid
+        var(--thumb-border-color);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb:active {
+      background: var(--thumb-active-background);
+      border-color: var(--thumb-active-border-color);
+    }
+    input[type="range"]:disabled::-webkit-slider-thumb {
+      width: var(--thumb-disalbed-size);
+      height: var(--thumb-disalbed-size);
+      background: var(--thumb-disalbed-background);
+      border: none;
+      cursor: default;
+    }
+  }
+
+  .from_to_label {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--label-font-size);
+    font-weight: 500;
+    color: var(--grey-80);
+    user-select: none;
+    margin-top: var(--label-margin-top);
+  }
+}

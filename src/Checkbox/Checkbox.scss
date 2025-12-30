@@ -1,0 +1,103 @@
+@use "../assets/mixins" as mixins;
+
+.checkbox_container {
+  --disable-color: var(--grey-40);
+  --disable-fill: var(--grey-40);
+  --color: var(--grey-80);
+  --font-weight: 500;
+
+  display: inline-flex;
+  align-items: center;
+
+  &.lg {
+    &.web {
+      --font-size: 16px;
+      --line-height: 19px;
+      --label-gap: 4px;
+    }
+    &.mobile {
+      @include mixins.set-vw(--font-size, 16px);
+      @include mixins.set-vw(--line-height, 19px);
+      @include mixins.set-vw(--label-gap, 4px);
+    }
+  }
+
+  &.md {
+    &.web {
+      --font-size: 14px;
+      --line-height: 17px;
+      --label-gap: 4px;
+    }
+
+    &.mobile {
+      @include mixins.set-vw(--font-size, 14px);
+      @include mixins.set-vw(--line-height, 17px);
+      @include mixins.set-vw(--label-gap, 4px);
+    }
+  }
+
+  &.sm {
+    &.web {
+      --font-size: 14px;
+      --line-height: 17px;
+      --label-gap: 4px;
+    }
+    &.mobile {
+      @include mixins.set-vw(--font-size, 14px);
+      @include mixins.set-vw(--line-height, 17px);
+      @include mixins.set-vw(--label-gap, 4px);
+    }
+  }
+
+  input[type="checkbox"] {
+    width: 0px;
+    height: 0px;
+    margin: 0px;
+    padding: 0px;
+  }
+
+  input[type="checkbox"] ~ label {
+    svg.check_off {
+      display: block;
+    }
+    svg.check_on {
+      display: none;
+    }
+  }
+
+  input[type="checkbox"]:checked ~ label {
+    svg.check_off {
+      display: none;
+    }
+    svg.check_on {
+      display: block;
+    }
+  }
+
+  input[type="checkbox"]:disabled ~ label {
+    color: var(--disable-color);
+    cursor: default;
+    svg path {
+      fill: var(--disable-fill);
+    }
+  }
+
+  label.checkbox_label {
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    user-select: none;
+
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
+    color: var(--color);
+
+    gap: var(--label-gap);
+
+    &.is_reverse {
+      flex-direction: row-reverse;
+    }
+  }
+}

@@ -1,0 +1,115 @@
+@use "../assets/mixins" as mixins;
+
+.switch_container {
+  --default-background: var(--grey-30);
+  --checked-background: var(--primary-100);
+  --circle-background: var(--white);
+
+  --disable-background: var(--primary-25);
+  --disable-circle-background: var(--grey-10);
+
+  &.lg {
+    &.web {
+      --height: 52px;
+      --width: 94px;
+      --circle-size: 42px;
+      --border-radius: 100px;
+      --circle-gap: 5px;
+    }
+    &.mobile {
+      @include mixins.set-vw(--height, 52px);
+      @include mixins.set-vw(--width, 94px);
+      @include mixins.set-vw(--circle-size, 42px);
+      @include mixins.set-vw(--border-radius, 100px);
+      @include mixins.set-vw(--circle-gap, 5px);
+    }
+  }
+
+  &.md {
+    &.web {
+      --height: 40px;
+      --width: 70px;
+      --circle-size: 30px;
+      --border-radius: 100px;
+      --circle-gap: 5px;
+    }
+
+    &.mobile {
+      @include mixins.set-vw(--height, 40px);
+      @include mixins.set-vw(--width, 70px);
+      @include mixins.set-vw(--circle-size, 30px);
+      @include mixins.set-vw(--border-radius, 100px);
+      @include mixins.set-vw(--circle-gap, 5px);
+    }
+  }
+
+  &.sm {
+    &.web {
+      --height: 32px;
+      --width: 54px;
+      --circle-size: 22px;
+      --border-radius: 100px;
+      --circle-gap: 5px;
+    }
+
+    &.mobile {
+      @include mixins.set-vw(--height, 32px);
+      @include mixins.set-vw(--width, 54px);
+      @include mixins.set-vw(--circle-size, 22px);
+      @include mixins.set-vw(--border-radius, 100px);
+      @include mixins.set-vw(--circle-gap, 5px);
+    }
+  }
+
+  input[type="checkbox"] {
+    width: 0px;
+    height: 0px;
+    margin: 0px;
+    padding: 0px;
+  }
+
+  input[type="checkbox"] ~ label {
+    cursor: pointer;
+    text-indent: -9999px;
+    width: var(--width);
+    height: var(--height);
+    background: var(--default-background);
+    display: block;
+    border-radius: var(--border-radius);
+    position: relative;
+  }
+
+  input[type="checkbox"] ~ label:after {
+    content: "";
+    position: absolute;
+    top: var(--circle-gap);
+    left: var(--circle-gap);
+    width: var(--circle-size);
+    height: var(--circle-size);
+    background: var(--circle-background);
+    border-radius: 50%;
+    transition: 0.3s;
+  }
+
+  input:checked + label {
+    background: var(--checked-background);
+  }
+
+  input:checked + label:after {
+    left: calc(100% - var(--circle-gap));
+    transform: translateX(-100%);
+  }
+
+  input[type="checkbox"]:disabled ~ label {
+    cursor: default;
+  }
+
+  input[type="checkbox"]:checked:disabled ~ label {
+    cursor: default;
+    background: var(--disable-background);
+  }
+
+  input[type="checkbox"]:disabled ~ label:after {
+    background: var(--disable-circle-background);
+  }
+}

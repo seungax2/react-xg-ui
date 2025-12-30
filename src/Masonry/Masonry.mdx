@@ -1,0 +1,52 @@
+import { Meta, Controls, Canvas, Story } from "@storybook/blocks"
+import * as MasonryStories from "./Masonry.stories"
+import Masonry from "./Masonry"
+
+<Meta of={MasonryStories} />
+
+# Masonry
+
+`<MasonryChildBox/>` 를 사용하여 레이아웃을 구성한다
+
+<Controls />
+
+#### `<MasonryChildBox/>` Props
+
+| Name         | Type            | Description |
+| ------------ | --------------- | ----------- |
+| `children`\* | `ReactNode`     |             |
+| `className`  | `string`        |             |
+| `style`      | `CSSProperties` |             |
+
+<br />
+<br />
+## Default
+
+<Story of={MasonryStories.Default} />
+```js live react
+const boxData = map(range(0, 20, 1), (id) => {
+  return {
+    name: `box ${id + 1}`,
+    height: [100, 80, 130, 50, 180][random(0, 3)],
+  }
+})
+
+<Masonry columnWidth={250}>
+  {map(boxData, (box, index) => (
+    <MasonryChildBox
+      key={index}
+      style={{
+        background: "#384c64",
+        color: "white",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        borderRadius: "8px",
+        height: box.height,
+      }}
+    >
+      {box.name}
+    </MasonryChildBox>
+  ))}
+</Masonry>
+```

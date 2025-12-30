@@ -1,0 +1,196 @@
+@use "../assets/mixins" as mixins;
+
+.input_container {
+  --color: var(--grey-90);
+  --input-placeholder-color: var(--grey-30);
+
+  --border-color: var(--grey-20);
+  --focus-border-color: var(--primary-100);
+
+  --disabled-color: var(--grey-30);
+  --disabled-background: var(--light-grey);
+
+  --label-color: var(--grey-50);
+
+  --error-color: var(--red);
+  --error-border-color: var(--red);
+
+  &.lg {
+    &.web {
+      --font-weight: 400;
+      --font-size: 18px;
+      --line-height: 22px;
+      --input-height: 52px;
+      --input-border-radius: 8px;
+      --label-font-weight: 400;
+      --label-font-size: 16px;
+      --label-line-height: 19px;
+      --label-margin-bottom: 6px;
+      --error-font-weight: 400;
+      --error-font-size: 14px;
+      --error-line-height: 17px;
+      --error-margint-top: 6px;
+      --input-padding: 14px;
+
+      --adornment-start-margin-right: 6px;
+      --adornment-end-margin-left: 8px;
+      --adornment-end-gap: 6px;
+    }
+
+    &.mobile {
+      --font-weight: 400;
+      --label-font-weight: 400;
+      --error-font-weight: 400;
+      @include mixins.set-vw(--font-size, 18px);
+      @include mixins.set-vw(--line-height, 22px);
+      @include mixins.set-vw(--input-height, 52px);
+      @include mixins.set-vw(--input-border-radius, 8px);
+      @include mixins.set-vw(--label-font-size, 16px);
+      @include mixins.set-vw(--label-line-height, 19px);
+      @include mixins.set-vw(--label-margin-bottom, 6px);
+      @include mixins.set-vw(--error-font-size, 14px);
+      @include mixins.set-vw(--error-line-height, 17px);
+      @include mixins.set-vw(--error-margint-top, 6px);
+      @include mixins.set-vw(--input-padding, 14px);
+      @include mixins.set-vw(--adornment-start-margin-right, 6px);
+      @include mixins.set-vw(--adornment-end-margin-left, 8px);
+      @include mixins.set-vw(--adornment-end-gap, 6px);
+    }
+  }
+
+  &.md {
+    &.web {
+      --font-weight: 400;
+      --font-size: 14px;
+      --line-height: 17px;
+      --input-height: 40px;
+      --input-border-radius: 8px;
+      --label-font-weight: 400;
+      --label-font-size: 16px;
+      --label-line-height: 19px;
+      --label-margin-bottom: 6px;
+      --error-font-weight: 400;
+      --error-font-size: 14px;
+      --error-line-height: 17px;
+      --error-margint-top: 6px;
+      --input-padding: 10px;
+
+      --adornment-start-margin-right: 6px;
+      --adornment-end-margin-left: 8px;
+      --adornment-end-gap: 6px;
+    }
+    &.mobile {
+      --font-weight: 400;
+      --label-font-weight: 400;
+      --error-font-weight: 400;
+      @include mixins.set-vw(--font-size, 14px);
+      @include mixins.set-vw(--line-height, 17px);
+      @include mixins.set-vw(--input-height, 40px);
+      @include mixins.set-vw(--input-border-radius, 8px);
+      @include mixins.set-vw(--label-font-size, 16px);
+      @include mixins.set-vw(--label-line-height, 19px);
+      @include mixins.set-vw(--label-margin-bottom, 6px);
+      @include mixins.set-vw(--error-font-size, 14px);
+      @include mixins.set-vw(--error-line-height, 17px);
+      @include mixins.set-vw(--error-margint-top, 6px);
+      @include mixins.set-vw(--input-padding, 10px);
+      @include mixins.set-vw(--adornment-start-margin-right, 6px);
+      @include mixins.set-vw(--adornment-end-margin-left, 8px);
+      @include mixins.set-vw(--adornment-end-gap, 6px);
+    }
+  }
+
+  .input_label {
+    font-size: var(--label-font-size);
+    font-weight: var(--label-font-weight);
+    line-height: var(--label-line-height);
+    color: var(--label-color);
+    margin-bottom: var(--label-margin-bottom);
+    display: block;
+    .required {
+      color: var(--primary-100);
+    }
+  }
+  .input_label_error {
+    font-size: var(--error-font-weight);
+    font-weight: var(--error-font-size);
+    line-height: var(--error-line-height);
+
+    color: var(--error-color);
+    margin-top: var(--error-margint-top);
+    display: block;
+  }
+
+  .input_wrap {
+    position: relative;
+    display: flex;
+    display: -webkit-flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid var(--border-color);
+    height: var(--input-height);
+
+    box-shadow: none;
+    border-radius: var(--input-border-radius);
+    padding: 0 var(--input-padding);
+
+    background-color: var(--white);
+
+    &.disabled {
+      background-color: var(--disabled-background);
+      color: var(--disabled-color);
+      border: none;
+    }
+    &.is_focus {
+      border-color: var(--focus-border-color);
+    }
+    &.search {
+    }
+    &.error {
+      border-color: var(--error-border-color) !important;
+    }
+
+    .adornment_wrap {
+      display: inline-flex;
+      display: -webkit-inline-flex;
+      justify-content: center;
+      align-items: center;
+      &.start {
+        margin-right: var(--adornment-start-margin-right);
+      }
+      &.end {
+        margin-left: var(--adornment-end-margin-left);
+        gap: var(--adornment-end-gap);
+      }
+    }
+
+    input {
+      width: 0;
+      flex-grow: 1;
+      height: 100%;
+      font-size: var(--font-size);
+      font-weight: var(--font-weight);
+      line-height: var(--line-height);
+      color: var(--color);
+      outline: none;
+      outline: none;
+      border: none;
+
+      &:disabled {
+        color: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        background-color: inherit;
+      }
+      &::placeholder {
+        color: var(--input-placeholder-color);
+        font-weight: var(--font-weight);
+      }
+
+      &:disabled::placeholder {
+        color: var(--disabled-color);
+      }
+    }
+  }
+}
