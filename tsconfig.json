@@ -1,19 +1,22 @@
 {
   "compilerOptions": {
-    "typeRoots": ["./node_modules/@types/*"],
-    "target": "es5",
-    "lib": ["dom", "esnext"],
+    "target": "ES2015",
+    "lib": ["DOM", "ESNext"],
     "jsx": "react",
-    "module": "es6",
+    "module": "ESNext",
     "moduleResolution": "node",
-    "baseUrl": "./",
+
+    "rootDir": "./src",
+    "outDir": "./dist",
+
     "strict": true,
     "esModuleInterop": true,
+    "allowJs": true,
+
     "declaration": true,
-    "outDir": "./dist"
+
+    "skipLibCheck": true
   },
-  "allowJS": true,
-  "noImplicitAny": true,
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "src/**/*.stories.tsx"]
+  "exclude": ["node_modules", "dist", "src/**/*.stories.tsx"]
 }
