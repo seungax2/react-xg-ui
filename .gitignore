@@ -1,4 +1,4 @@
 node_modules
 yarn-error.log
-storybook-static
 .DS_Store
+# storybook-static

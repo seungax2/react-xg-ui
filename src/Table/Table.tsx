@@ -106,6 +106,7 @@ interface TableCommonProps {
   customRowStyle?: CustomRowStyleProps
   customRowIdList?: string[] | CustomRowIdObjectProps
   isReset?: boolean
+  isResetCurrentPage?: boolean
   isShowNodata?: boolean
   noDataView?: any
   locale?: "ko" | "en"
@@ -198,6 +199,7 @@ export default function Table({
   customRowStyle,
   customRowIdList,
   isReset,
+  isResetCurrentPage,
   isShowNodata,
   noDataView = null,
   locale = "ko",
@@ -222,7 +224,7 @@ export default function Table({
   const [initData, setInitData] = React.useState<object[]>([])
   const [initHeaders, setInitHeaders] = React.useState<HeaderProps[]>([])
   const [convertedHeaders, setConvertedHeaders] = React.useState<HeaderProps[]>(
-    []
+    [],
   )
   const [pagedData, setPagedData] = React.useState<object[]>([])
 
@@ -257,7 +259,7 @@ export default function Table({
 
   const [isLoading, setIsLoading] = React.useState<boolean>(false)
   const [hoverRowId, setHoverRowId] = React.useState<number | string | null>(
-    null
+    null,
   )
 
   // 하나만 열리게 하기위해서
@@ -427,7 +429,7 @@ export default function Table({
   const onClickPagination = (
     type: "prev" | "next" | "prevGroup" | "nextGroup" | "number",
     e: any,
-    number: number | null = null
+    number: number | null = null,
   ) => {
     e?.preventDefault()
     if (pageData && totalPageSize) {
@@ -550,7 +552,7 @@ export default function Table({
                 map(data[dataKey || "data"], (row, i) => ({
                   ...row,
                   index: (page - 1) * limit + i,
-                }))
+                })),
               )
               if (isInit) {
                 setPageData({
@@ -566,7 +568,7 @@ export default function Table({
           .catch((e) => {
             console.log(
               "[Error] Table paging function is error named serverSideFn ::",
-              e
+              e,
             )
             setIsLoading(false)
           })
@@ -595,13 +597,13 @@ export default function Table({
             .then((data) => {
               if (data) {
                 setTotalPageSize(
-                  ceil(data[totalKey || "total"] / (maxRow || 1))
+                  ceil(data[totalKey || "total"] / (maxRow || 1)),
                 )
                 setPagedData(
                   map(data[dataKey || "data"], (row, i) => ({
                     ...row,
                     index: (page - 1) * limit + i,
-                  }))
+                  })),
                 )
                 if (isInit) {
                   setVirtualizedPageData((state) => {
@@ -618,7 +620,7 @@ export default function Table({
             .catch((e) => {
               console.log(
                 "[Error] Table paging function is error named serverSideFn :: return resolve format is {[dataKey]:[], [totalKey]:0}",
-                e
+                e,
               )
               setIsLoading(false)
             })
@@ -807,7 +809,7 @@ export default function Table({
   }
 
   const handleScrollCloneTable = async (
-    e: React.UIEvent<HTMLTableSectionElement, UIEvent>
+    e: React.UIEvent<HTMLTableSectionElement, UIEvent>,
   ) => {
     const container = e.target as HTMLElement
     if (tbodyEl.current) {
@@ -816,7 +818,7 @@ export default function Table({
   }
 
   const virtualizedTable = async (
-    e: React.UIEvent<HTMLTableSectionElement, UIEvent>
+    e: React.UIEvent<HTMLTableSectionElement, UIEvent>,
   ) => {
     const container = e.target as HTMLElement
     const scrollTop = container.scrollTop
@@ -892,7 +894,7 @@ export default function Table({
    * anchor : 스크롤 기준점이 되며, 표시되는 tr 위 바로전 tr(스크롤되어 보이지 않는 리스트중 가장 마지막)
    */
   const getAnchorElementData = (
-    el: HTMLElement
+    el: HTMLElement,
   ): Promise<{
     id: string | null | undefined
     offset: number | null
@@ -933,7 +935,7 @@ export default function Table({
       offset: number | null
     },
     direction: String,
-    segment: number
+    segment: number,
   ) => {
     const el = container.querySelector(`#${anchor.id}`) as HTMLElement
     // up 일때 너무 빠르면 el.offsetTop 못찾고 0으로 오는 이슈가 있어서 최소값(upperThreshold 값) 지정
@@ -951,7 +953,7 @@ export default function Table({
     const hasWidthCols: number[] = []
     map(
       convertedHeaders,
-      (col: HeaderProps) => col.width && hasWidthCols.push(+col.width)
+      (col: HeaderProps) => col.width && hasWidthCols.push(+col.width),
     )
 
     const fixedWidth = sum(hasWidthCols)
@@ -974,7 +976,7 @@ export default function Table({
   React.useEffect(() => {
     const visibleHeaderData: any[] = filter(
       headers,
-      (item) => !item.isDisabled && item.key
+      (item) => !item.isDisabled && item.key,
     )
     const sortHeaderData: any[] = [
       ...filter(visibleHeaderData, (item) => item.isFixed),
@@ -1077,6 +1079,16 @@ export default function Table({
       : setPagedData(paginate(initData) || initData)
   }, [pageData, virtualizedPageData])
 
+  // 현재페이지만 리셋
+  React.useEffect(() => {
+    if (!isReset && isResetCurrentPage) {
+      if (!dataFetchedRef.current) return
+      isServerSide
+        ? paginateServerSide()
+        : setPagedData(paginate(initData) || initData)
+    }
+  }, [isResetCurrentPage])
+
   // 4. handles search
   // 검색 시 결과 데이터 길이가 다름으로 페이징이 달라진다 -> Reset page data
   // 버튼형 소팅 시 페이지 유지하려면 아래 주석 해제 하여 따로 분리
@@ -1127,7 +1139,7 @@ export default function Table({
       setRowHeight(
         hasGroupHeader && headerRowHeight > 50
           ? headerRowHeight / hasGroupHeader
-          : headerRowHeight
+          : headerRowHeight,
       )
       // console.log("3. rowWidth : ", tbodyEl.current.clientWidth)
       setRowWidth(tbodyEl.current.clientWidth)
@@ -1179,7 +1191,7 @@ export default function Table({
     options: ItemProps[] | [] = [],
     dateFormat: "day" | "month" | "year" | "time" | null,
     isLeft: boolean,
-    isRight: boolean
+    isRight: boolean,
   ) => {
     return (
       <div
@@ -1187,7 +1199,7 @@ export default function Table({
           "filter_container",
           thisFilterData?.isOpen ? "isOpen" : "",
           isLeft && "left",
-          isRight && "right"
+          isRight && "right",
         )}
         onClick={(e) => {
           e.preventDefault()
@@ -1338,7 +1350,7 @@ export default function Table({
         <div
           className={classname(
             "submit_btns_wrap",
-            filterType === "sort" && "filter_only_sort"
+            filterType === "sort" && "filter_only_sort",
           )}
         >
           <Button
@@ -1374,7 +1386,7 @@ export default function Table({
         thData: any,
         searchKey: string,
         index: any,
-        thWidth: number | null
+        thWidth: number | null,
       ) => {
         const thisFilterData = filterData[searchKey] || null
         let iconId: string | null = thisFilterData?.sortValue || null
@@ -1415,7 +1427,7 @@ export default function Table({
                   <span
                     className={classname(
                       "th_wrap",
-                      (thisFilterData?.isOpen || isFiltering) && "active"
+                      (thisFilterData?.isOpen || isFiltering) && "active",
                     )}
                     onClick={(e) => {
                       if (hasSearch) {
@@ -1494,7 +1506,7 @@ export default function Table({
                 options,
                 dateFormat,
                 thData?.isLeft ? thData.isLeft : index === 0,
-                thData?.isRight ? thData.isRight : index === keyList.length - 1
+                thData?.isRight ? thData.isRight : index === keyList.length - 1,
               )}
           </>
         )
@@ -1611,7 +1623,7 @@ export default function Table({
             }
             className={classname(
               hasGroupHeader && "border_r",
-              hoverRowId === rowId && "hover"
+              hoverRowId === rowId && "hover",
             )}
             style={myCustomRowStyle}
           >
@@ -1625,7 +1637,7 @@ export default function Table({
                     className={classname(
                       key,
                       colData?.align || "center",
-                      isFixedColumn && "fixed_column"
+                      isFixedColumn && "fixed_column",
                     )}
                   >
                     <div
@@ -1670,7 +1682,7 @@ export default function Table({
                       className={classname(
                         key,
                         colData.align || "center",
-                        isFixedColumn && "fixed_column"
+                        isFixedColumn && "fixed_column",
                       )}
                       title={isShowTitleTooltip ? title : ""}
                     >
@@ -1724,7 +1736,7 @@ export default function Table({
                       className={classname(
                         key,
                         colData?.align || "center",
-                        isFixedColumn && "fixed_column"
+                        isFixedColumn && "fixed_column",
                       )}
                       style={{
                         width: colData?.width || defaultWidth,
@@ -1785,7 +1797,7 @@ export default function Table({
                       <a
                         className={classname(
                           "page_btn",
-                          +pageData.currentPage === page ? "active" : ""
+                          +pageData.currentPage === page ? "active" : "",
                         )}
                         onClick={(e) => onClickPagination("number", e, page)}
                       >
@@ -1794,7 +1806,7 @@ export default function Table({
                     </span>
                   )
                 }
-              }
+              },
             )}
 
             <a
@@ -1824,7 +1836,7 @@ export default function Table({
         "table_container",
         theme || "xg",
         size || "lg",
-        className
+        className,
       )}
       style={csStyle}
       id={id}
@@ -1839,7 +1851,7 @@ export default function Table({
                 isScrollX &&
                   find(initHeaders, { isFixed: true }) &&
                   "table_layout_fixed",
-                !(pagedData.length > 0) && isShowNodata && "fixed_header"
+                !(pagedData.length > 0) && isShowNodata && "fixed_header",
               )}
             >
               {renderHeaders}

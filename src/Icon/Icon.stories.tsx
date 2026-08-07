@@ -94,6 +94,7 @@ const meta = {
         "supportAgent48",
         "solarPanel60",
         "cloudy32",
+        "overcast32",
         "windy32",
         "thunderStorm32",
         "sunny32",
@@ -767,6 +768,14 @@ export const SolarPanel60: Story = {
 export const Cloudy32: Story = {
   args: {
     id: "cloudy32",
+    width: 32,
+    height: 32,
+    viewBox: "0 0 32 32",
+  },
+}
+export const Overcast32: Story = {
+  args: {
+    id: "overcast32",
     width: 32,
     height: 32,
     viewBox: "0 0 32 32",

@@ -35,6 +35,7 @@ interface TableCommonProps {
     customRowStyle?: CustomRowStyleProps;
     customRowIdList?: string[] | CustomRowIdObjectProps;
     isReset?: boolean;
+    isResetCurrentPage?: boolean;
     isShowNodata?: boolean;
     noDataView?: any;
     locale?: "ko" | "en";
@@ -98,5 +99,5 @@ type HeaderProps = DefaultHeaderProps | SelectHeaderProps | DatetHeaderProps;
 /**
  * header
  */
-export default function Table({ id, theme, size, style, headers, data, hasPagination, primaryKey, clickRow, hasSearch, maxRow, pageGroupSize, className, isServerSide, serverSideFn, dataKey, totalKey, checkedIdList, customRowStyle, customRowIdList, isReset, isShowNodata, noDataView, locale, isReturnTotalRowData, isFitHeight, isShowTitleTooltip, hasGroupHeader, isScrollX, scrollXColumnMinWidth, }: TableProps): React.JSX.Element;
+export default function Table({ id, theme, size, style, headers, data, hasPagination, primaryKey, clickRow, hasSearch, maxRow, pageGroupSize, className, isServerSide, serverSideFn, dataKey, totalKey, checkedIdList, customRowStyle, customRowIdList, isReset, isResetCurrentPage, isShowNodata, noDataView, locale, isReturnTotalRowData, isFitHeight, isShowTitleTooltip, hasGroupHeader, isScrollX, scrollXColumnMinWidth, }: TableProps): React.JSX.Element;
 export {};

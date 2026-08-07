@@ -51,7 +51,7 @@
     "jackspeak": "2.1.1"
   },
   "name": "react-xg-ui",
-  "version": "1.15.5",
+  "version": "1.16.0",
   "main": "dist/index.bundle.js",
   "types": "dist/index.d.ts",
   "files": [
